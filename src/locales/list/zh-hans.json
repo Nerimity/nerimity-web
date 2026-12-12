@@ -72,7 +72,7 @@
         "notifications": "通知"
     },
     "messageArea": {
-        "messageBoxPlaceholder": "向 {{username}} 发送消息...",
+        "messageBoxPlaceholder": "向 {{username}} 发送消息",
         "messageBoxChannelPlaceholder": "在 {{channelName}} 发送消息",
         "gifPicker": {
             "search": "搜索 {{platform}}",
@@ -279,7 +279,7 @@
                 "unbanning": "正在解除封禁…"
             },
             "webhook": {
-                "title": "Webhooks",
+                "title": "Webhook",
                 "addButton": "添加 Webhook",
                 "name": "Webhook 名称",
                 "link": "Webhook 链接",
