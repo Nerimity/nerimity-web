@@ -1,3 +1,13 @@
+# Notice
+### Nerimity is being re-written in vanilla js.
+https://github.com/nerimity/nerimity-web-vanilla/
+
+
+<br /><br /><br /><br /><br /><br /><br />
+
+
+
+
 <p align="center">
 <img src="https://raw.githubusercontent.com/Nerimity/nerimity-web/main/readme-assets/banner.png" />
 </p> 
