@@ -1197,12 +1197,12 @@ const GoogleDriveVideoEmbed = (props: { attachment: RawAttachment }) => {
       file={
         file()
           ? {
-              url: file()!.webContentLink!,
-              name: file()!.name!,
-              size: parseInt(file()!.size! || "0"),
-              thumbnailLink: file()?.thumbnailLink,
-              provider: "google_drive"
-            }
+            url: file()!.webContentLink!,
+            name: file()!.name!,
+            size: parseInt(file()!.size! || "0"),
+            thumbnailLink: file()?.thumbnailLink,
+            provider: "google_drive"
+          }
           : undefined
       }
     />
@@ -1289,11 +1289,11 @@ const VideoEmbed = (props: {
           />
           {props.error
             ? t("fileEmbed.expired", {
-                time: formatTimestampRelative(props.file?.expireAt!)
-              })
+              time: formatTimestampRelative(props.file?.expireAt!)
+            })
             : t("fileEmbed.expires", {
-                time: formatTimestampRelative(props.file?.expireAt!)
-              })}
+              time: formatTimestampRelative(props.file?.expireAt!)
+            })}
         </div>
       </Show>
 
@@ -1434,11 +1434,11 @@ const FileEmbed = (props: {
           />
           {props.error
             ? t("fileEmbed.expired", {
-                time: formatTimestampRelative(props.file?.expireAt!)
-              })
+              time: formatTimestampRelative(props.file?.expireAt!)
+            })
             : t("fileEmbed.expires", {
-                time: formatTimestampRelative(props.file?.expireAt!)
-              })}
+              time: formatTimestampRelative(props.file?.expireAt!)
+            })}
         </div>
       </Show>
     </div>
@@ -1481,13 +1481,13 @@ const GoogleDriveFileEmbed = (props: { attachment: RawAttachment }) => {
       file={
         file()
           ? {
-              name: file()?.name!,
-              mime: file()?.mimeType!,
-              size: parseInt(file()?.size!),
-              url: file()?.webContentLink!,
-              previewUrl: previewUrl(),
-              originalPreviewUrl: originalPreview()
-            }
+            name: file()?.name!,
+            mime: file()?.mimeType!,
+            size: parseInt(file()?.size!),
+            url: file()?.webContentLink!,
+            previewUrl: previewUrl(),
+            originalPreviewUrl: originalPreview()
+          }
           : undefined
       }
     />
@@ -1534,7 +1534,7 @@ export function ServerInviteEmbed(props: {
       }
     }
 
-    const exploreItem = await publicServerByEmojiId(emojiId).catch(() => {});
+    const exploreItem = await publicServerByEmojiId(emojiId).catch(() => { });
     if (exploreItem && exploreItem.server) {
       return {
         memberCount: exploreItem.server._count?.serverMembers || 0,
@@ -1548,9 +1548,9 @@ export function ServerInviteEmbed(props: {
 
     let invite;
     if (props.code) {
-      invite = await serverDetailsByInviteCode(props.code).catch(() => {});
+      invite = await serverDetailsByInviteCode(props.code).catch(() => { });
     } else if (props.emojiId) {
-      invite = await serverDetailsByEmoji(props.emojiId).catch(() => {});
+      invite = await serverDetailsByEmoji(props.emojiId).catch(() => { });
     }
     setInvite(invite || false);
     inviteCache.set(cacheId, invite || false);
@@ -1736,10 +1736,9 @@ export function OGEmbed(props: {
             attachment={{
               id: "",
               origSrc: origSrc()!,
-              path: `proxy/${encodeURIComponent(origSrc()!)}/embed.${
-                embed().imageMime?.split("/")[1] +
+              path: `proxy/${encodeURIComponent(origSrc()!)}/embed.${embed().imageMime?.split("/")[1] +
                 (embed().animated ? "#a" : "")
-              }`,
+                }`,
               width: embed().imageWidth,
               height: embed().imageHeight
             }}
@@ -1788,8 +1787,7 @@ const NormalEmbed = (props: {
   };
 
   const imageUrl = () =>
-    `${env.NERIMITY_CDN}proxy/${encodeURIComponent(origSrc()!)}/embed.${
-      embed().imageMime?.split("/")[1]
+    `${env.NERIMITY_CDN}proxy/${encodeURIComponent(origSrc()!)}/embed.${embed().imageMime?.split("/")[1]
     }`;
   const isGif = () => imageUrl().endsWith(".gif");
 
@@ -1848,9 +1846,8 @@ const NormalEmbed = (props: {
               attachment={{
                 id: "",
                 origSrc: origSrc(),
-                path: `proxy/${encodeURIComponent(origSrc()!)}/embed.${
-                  embed().imageMime?.split("/")[1]
-                }`,
+                path: `proxy/${encodeURIComponent(origSrc()!)}/embed.${embed().imageMime?.split("/")[1]
+                  }`,
                 width: embed().imageWidth,
                 height: embed().imageHeight
               }}
@@ -1888,13 +1885,12 @@ const replaceImageUrl = (val: string, shouldAnimate: boolean) => {
     if (url.startsWith('"') || url.startsWith("'")) {
       url = url.slice(1, -1);
     }
-    return `url("${
-      env.NERIMITY_CDN +
+    return `url("${env.NERIMITY_CDN +
       "proxy/" +
       encodeURIComponent(url) +
       "/b" +
       (shouldAnimate ? "" : "?type=webp")
-    }")`;
+      }")`;
   });
 };
 const htmlEmbedContainerStyles: JSX.CSSProperties = {
@@ -2209,7 +2205,16 @@ const ShadowRoot: ParentComponent = (props) => {
   };
 
   return (
-    <div ref={containerRef} style={{ width: "100%" }}>
+    <div
+      ref={containerRef}
+      style={{
+        width: "100%",
+        position: "relative",
+        overflow: "auto",
+        "max-height": "500px",
+        contain: "content"
+      }}
+    >
       <Show when={containerRef}>
         <Portal mount={containerRef} useShadow={true} ref={applyStyles}>
           {props.children}
