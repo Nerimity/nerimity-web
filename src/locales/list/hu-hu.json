@@ -91,7 +91,8 @@
             "moderationNotice": "A szervereket a Nerimity nem moderálja. Kérünk jeletsd azon szervereket melyek megszegik a TOS-t.",
             "sortMostActive": "Legaktívabb (Beta)",
             "pinnedServers": "Kitűzött szerverek",
-            "recentlyBumped": "Nem rég bump-olt szerverek"
+            "recentlyBumped": "Nem rég bump-olt szerverek",
+            "filterClans": "Klánok"
         },
         "bots": {
             "title": "Felfedezés - Botok",
@@ -112,7 +113,11 @@
         "sort": "Szortálás",
         "filter": "Filter",
         "by": "Eddig",
-        "bumped": "Bump-olva"
+        "bumped": "Bump-olva",
+        "bumpModal": {
+            "title": "{{name}} előresorolása",
+            "bumpButton": "Előresorolás"
+        }
     },
     "servers": {
         "settings": {
@@ -306,7 +311,9 @@
             "avatar": "Profil kép",
             "banner": "Szalaghirdetés",
             "browse": "Böngészés",
-            "supportedFileTypes": "Támogatott: {{extensions}}, Max. {{size}}"
+            "supportedFileTypes": "Támogatott: {{extensions}}, Max. {{size}}",
+            "revert": "Visszaállítás",
+            "remove": "Törlés"
         },
         "closeButton": "Bezárás",
         "editButton": "Szerkesztés",
@@ -332,7 +339,8 @@
         "reconnecting": "Újracsatlakozás…",
         "inQueue": "Sorban vagy: {{count}} felhasználó van előtted",
         "authenticating": "Hitelesítés…",
-        "connected": "Csatlakozva!"
+        "connected": "Csatlakozva!",
+        "statusPage": "Állapotoldal"
     },
     "dangerousLinkModal": {
         "title": "Sajátosított Link",
@@ -388,7 +396,8 @@
         "afk": "Távol a billentyűzettől",
         "dnd": "Ne Zavarj",
         "offline": "Offline",
-        "appearAsOffline": "Tünj offline-nak"
+        "appearAsOffline": "Tünj offline-nak",
+        "lastOnline": "Utoljára elérhető {{time}}"
     },
     "sidePane": {
         "home": "Otthon",
@@ -424,7 +433,16 @@
             "linkButton": "Kapcsold össze most",
             "cancelButton": "Ne csatlakoztasd"
         },
-        "emailNotice": "Erősítsd meg az emailed hogy küldj üzeneteket."
+        "emailNotice": "Erősítsd meg az emailed hogy küldj üzeneteket.",
+        "gifPicker": {
+            "search": "Keresés {{platform}}",
+            "noResults": "Mozgókép nem található",
+            "favorites": {
+                "title": "Kedvencek",
+                "search": "Kedvencek keresése",
+                "noFavorites": "Nincsenek kedvencek"
+            }
+        }
     },
     "inputFieldActions": {
         "copy": "Másolás",
@@ -460,5 +478,15 @@
         "errors": {
             "emptyName": "Kérünk adj meg egy folder nevet."
         }
+    },
+    "remindersModal": {
+        "title": "Emlékeztetők",
+        "showAllButton": "Összes emlékeztető",
+        "viewButton": "Megtekintés",
+        "dismissing": "Elvetés…",
+        "deleting": "Törlés…",
+        "snoozeFor5Minutes": "Szundi 5 percre",
+        "snoozeFor1Day": "Szundi 1 napig",
+        "deletedItem": "Törölt poszt vagy üzenet."
     }
 }
