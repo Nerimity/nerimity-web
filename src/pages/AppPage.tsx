@@ -28,7 +28,7 @@ import {
   useLocation
 } from "solid-navigator";
 import { css, styled } from "solid-styled-components";
-import { useCustomPortal } from "@/components/ui/custom-portal/CustomPortal";
+import { toast, useCustomPortal } from "@/components/ui/custom-portal/CustomPortal";
 import { ConnectionErrorModal } from "@/components/connection-error-modal/ConnectionErrorModal";
 import { useAppVersion } from "@/common/useAppVersion";
 import { ChangelogModal } from "@/components/ChangelogModal";
@@ -74,7 +74,7 @@ const OuterMainPaneContainer = styled("div")`
   flex: 1;
 `;
 
-const MainPaneContainer = styled("div")<MainPaneContainerProps>`
+const MainPaneContainer = styled("div") <MainPaneContainerProps>`
   overflow: auto;
   display: flex;
   flex-direction: column;
@@ -112,7 +112,7 @@ async function loadAllCache() {
 
 export default function AppPage() {
   const { account, users } = useStore();
-  const [searchParams] = useSearchParams<{ postId: string }>();
+  const [searchParams, setSearchParams] = useSearchParams<{ postId: string, deletionCancelled?: string }>();
   const navigate = useNavigate();
   const location = useLocation();
   useGoogleApi();
@@ -199,6 +199,21 @@ export default function AppPage() {
           (close) => <ViewPostModal close={close} />,
           "post_modal"
         );
+      }
+    )
+  );
+
+  createEffect(
+    on(
+      () => searchParams.deletionCancelled,
+      (deletionCancelled) => {
+
+        if (deletionCancelled === "true") {
+          setSearchParams({ deletionCancelled: undefined }, { replace: true })
+          toast("Your account deletion request has been canceled since you have logged in.", "Account Deletion")
+        }
+
+
       }
     )
   );

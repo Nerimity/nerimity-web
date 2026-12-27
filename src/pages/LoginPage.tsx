@@ -94,6 +94,14 @@ export default function LoginPage() {
     setRequestSent(false);
     if (!response) return;
     setStorageString(StorageKeys.USER_TOKEN, response.token);
+
+    if (response.wasScheduledDeletion) {
+      const url = new URL(redirectTo, window.location.origin);
+      url.searchParams.set("deletionCancelled", "true");
+      navigate(url.pathname + url.search + url.hash);
+      return;
+    }
+
     navigate(redirectTo);
   };
 

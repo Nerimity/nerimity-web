@@ -168,7 +168,7 @@ export async function loginRequest(
   email: string,
   password: string,
   googleCode?: string
-): Promise<{ token: string }> {
+): Promise<{ token: string, wasScheduledDeletion: boolean }> {
   const isUsernameAndTag = email.includes(":");
   return request({
     url: env.SERVER_URL + "/api" + ServiceEndpoints.login(),

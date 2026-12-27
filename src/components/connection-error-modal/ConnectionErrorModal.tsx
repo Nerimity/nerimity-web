@@ -57,6 +57,7 @@ export const ConnectionErrorModal = (props: {
       close={props.close}
       actionButtons={ActionButtons}
       ignoreBackgroundClick
+      color="var(--alert-color)"
     >
       <div class={styles.connectionErrorContainer}>
         <Switch fallback={<div class={styles.message}>{err()?.message}</div>}>
@@ -72,6 +73,9 @@ export const ConnectionErrorModal = (props: {
           </Match>
           <Match when={err()?.data?.type === "ip-ban"}>
             <IPBanMessage {...err().data} />
+          </Match>
+          <Match when={err()?.data?.type === "account_deletion"}>
+            <AccountDeletionMessage {...err().data} />
           </Match>
         </Switch>
       </div>
@@ -122,6 +126,16 @@ function IPBanMessage(props: { reason?: string; expire?: number }) {
         {t("connectionErrorModal.until")}:{" "}
         <span class={styles.messageDim}>{formatTimestamp(props.expire!)}</span>
         <div class={styles.notice}>{t("connectionErrorModal.ipBanNotice")}</div>
+      </div>
+    </>
+  );
+}
+function AccountDeletionMessage(props: { daysRemaining: number }) {
+  return (
+    <>
+      <div class={styles.message}>Account deleted in {props.daysRemaining} days.</div>
+      <div class={styles.message}>
+        <div class={styles.notice}>Login again to prevent your account from deleting.</div>
       </div>
     </>
   );

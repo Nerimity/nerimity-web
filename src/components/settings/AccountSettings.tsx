@@ -584,7 +584,7 @@ function DeleteAccountBlock() {
       err = error.message;
     });
     if (!err) {
-      logout();
+      location.reload();
     }
     return err;
   };
