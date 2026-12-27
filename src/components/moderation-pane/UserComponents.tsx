@@ -11,7 +11,7 @@ import { formatTimestamp } from "@/common/date";
 import { classNames } from "@/common/classNames";
 import { selectedUsers, setSelectedUsers } from "./selectedUsers";
 
-const PaneContainer = styled("div")<{ expanded: boolean }>`
+const PaneContainer = styled("div") <{ expanded: boolean }>`
   display: flex;
   flex-direction: column;
   background-color: rgba(255, 255, 255, 0.06);
@@ -116,6 +116,18 @@ export function User(props: { user: any; class?: string }) {
               Registered:
             </Text>
             <Text size={12}>{joined}</Text>
+            <Show when={props.user.scheduledDeletion}>
+              <Text
+                size={12}
+                style={{
+                  background: "var(--alert-color)",
+                  "border-radius": "4px",
+                  padding: "3px"
+                }}
+              >
+                Scheduled Deletion By Self
+              </Text>
+            </Show>
             <Show when={props.user.suspension}>
               <Text
                 size={12}
